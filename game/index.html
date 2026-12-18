@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Tide — Duel of the Four Currents</title>
+<meta name="description" content="An original card duel: read Captain Vexa's telegraphed intent, counter its current, and chain Ember, Tide, Gale and Stone cards into Resonance and Flow.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage" aria-label="Ember Tide card duel">
+  <div id="table-glow" aria-hidden="true"></div>
+  <header id="crest-bar">
+    <div id="crest-mark" aria-hidden="true"><span class="crest-flame"></span><span class="crest-wave"></span></div>
+    <div id="crest-title">EMBER&nbsp;TIDE</div>
+    <div id="crest-sub">DUEL OF THE FOUR CURRENTS</div>
+    <div id="round-pill">ROUND <strong id="round-number">1</strong></div>
+    <div id="score-pill">SCORE <strong id="score-number">0</strong></div>
+    <button id="mute-button" type="button" title="Sound on/off (M)">♪</button>
+  </header>
+
+  <section id="opponent-zone" aria-label="Opponent">
+    <div id="opponent-portrait" aria-hidden="true">
+      <div class="portrait-ring"></div>
+      <div class="portrait-face">V</div>
+      <div class="portrait-crown">♛</div>
+    </div>
+    <div id="opponent-plate">
+      <div class="plate-name">CAPTAIN VEXA <span class="plate-tag">RIVAL</span></div>
+      <div class="life-track"><div id="opponent-life-fill" class="life-fill rival"></div><span id="opponent-life-text" class="life-text">40 / 40</span></div>
+      <div id="opponent-status" class="status-line"></div>
+    </div>
+    <div id="intent-bubble" aria-live="polite"></div>
+    <div id="opponent-hand" aria-label="Opponent hand"></div>
+    <div id="opponent-deck" class="deck-stack" aria-label="Opponent deck"></div>
+  </section>
+
+  <section id="arena-zone" aria-label="Arena">
+    <aside id="currents-panel">
+      <h2>FOUR CURRENTS</h2>
+      <div id="currents-wheel"></div>
+      <p class="panel-note"><strong>Counter</strong> the rival's intent suit to blunt it.</p>
+      <p class="panel-note"><strong>Resonance:</strong> chain the same current for +2 power.</p>
+      <p class="panel-note"><strong>Flow:</strong> chain a current that beats the last for +1 energy.</p>
+    </aside>
+
+    <div id="played-zone">
+      <div id="played-label">PLAYED THIS TURN</div>
+      <div id="played-cards"></div>
+      <div id="combo-meter"></div>
+      <div id="turn-banner" aria-live="polite"></div>
+    </div>
+
+    <aside id="ledger-panel">
+      <h2>FATE LEDGER</h2>
+      <div class="ledger-row ledger-win"><span class="ledger-stamp stamp-win">VICTORY</span><span>Break Vexa's 60 life</span></div>
+      <div class="ledger-row ledger-loss"><span class="ledger-stamp stamp-loss">DEFEAT</span><span>Your life reaches 0</span></div>
+      <div id="ledger-log"></div>
+    </aside>
+  </section>
+
+  <section id="player-zone" aria-label="Player">
+    <div id="player-plate">
+      <div class="plate-name">YOU <span class="plate-tag hero">TIDEKEEPER</span></div>
+      <div class="life-track"><div id="player-life-fill" class="life-fill hero"></div><span id="player-life-text" class="life-text">40 / 40</span></div>
+      <div id="player-status" class="status-line"></div>
+      <div id="energy-orbs" aria-label="Energy"></div>
+    </div>
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div id="player-controls">
+      <div id="player-deck" class="deck-stack" aria-label="Your deck"></div>
+      <button id="end-turn-button" type="button">END TURN ▸</button>
+      <div id="key-hints">Keys <b>1–5</b> play card · <b>Space</b> end turn · <b>R</b> restart</div>
+    </div>
+  </section>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="overlay-root"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
